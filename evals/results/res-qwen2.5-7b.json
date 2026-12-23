@@ -1,0 +1,117 @@
+{
+ "model": "qwen2.5:7b",
+ "kept": 15,
+ "proposed": 18,
+ "without a real quote": 0,
+ "answer not in the quote": 3,
+ "repeated": 0,
+ "not JSON": 0,
+ "seconds": 338,
+ "cards": [
+  {
+   "file": "pilas-y-colas.md",
+   "page": 1,
+   "q": "¿Qué hace la operación Pop en una pila?",
+   "a": "Quita el elemento de la cima y devuelve su valor.",
+   "quote": "Pop: quita el elemento de la cima y devuelve su valor."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 1,
+   "q": "¿Cuál es el costo de tiempo para buscar un valor en una pila?",
+   "a": "Cuesta O(n).",
+   "quote": "Por eso buscar un valor cuesta O(n), mientras que añadir o quitar cuesta O(1)."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 2,
+   "q": "¿Qué es la recursividad en programación?",
+   "a": "Es una técnica donde una función se llama a sí misma con un problema más pequeño.",
+   "quote": "La recursividad es la técnica en la que una función se llama a sí misma con un problema más pequeño."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 2,
+   "q": "¿Qué necesita una función recursiva para funcionar correctamente?",
+   "a": "Necesita un caso base que detenga las llamadas recursivas.",
+   "quote": "Toda función recursiva necesita un caso base, que es la condición en la que deja de llamarse."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 2,
+   "q": "¿Qué sucede si una función recursiva no tiene un caso base?",
+   "a": "La memoria de la pila se agota y el programa falla con un desbordamiento de pila.",
+   "quote": "Si no hay caso base, la memoria de esa pila se termina y el programa falla con un desbordamiento de pila."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 3,
+   "q": "¿Qué significa FIFO en el contexto de las colas?",
+   "a": "Significa que el primer elemento que entra es el primero que sale.",
+   "quote": "Una cola es una estructura de datos donde el primer elemento que entra es el primero que sale. A ese orden se le llama FIFO."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 3,
+   "q": "¿Qué hace la operación dequeue en una cola?",
+   "a": "Quita el elemento que está al frente.",
+   "quote": "Dequeue: quita el elemento que está al frente."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 1,
+   "q": "¿Qué es la percepción en el contexto de una interfaz?",
+   "a": "Es el proceso de interpretar lo que llega por los sentidos, especialmente la percepción visual.",
+   "quote": "La percepción es el proceso con el que interpretamos lo que llega por los sentidos. En una interfaz importa sobre todo la percepción visual."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 1,
+   "q": "¿Cómo se utiliza el contraste en la percepción visual?",
+   "a": "Lo que es distinto de su alrededor atrae la atención.",
+   "quote": "Contraste: lo que es distinto de su alrededor atrae la atención."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 1,
+   "q": "¿Qué es la jerarquía visual y cómo se refleja en la percepción?",
+   "a": "Es el orden de importancia de los elementos, indicado por el tamaño, el color y la posición.",
+   "quote": "Jerarquía visual: el tamaño, el color y la posición dicen qué es más importante."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 2,
+   "q": "¿Qué tipo de memoria se refiere a la que guarda la información que estamos usando durante unos segundos?",
+   "a": "Memoria de trabajo.",
+   "quote": "La memoria de trabajo es la que guarda por unos segundos la información que estamos usando."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 2,
+   "q": "¿Qué sugiere la página sobre la pantalla y la memoria de trabajo?",
+   "a": "Una pantalla no debe obligar a recordar datos de la pantalla anterior debido a la capacidad limitada de la memoria de trabajo.",
+   "quote": "Su capacidad es pequeña, así que una pantalla no debe obligar a recordar datos de la pantalla anterior."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 3,
+   "q": "¿Qué es la prevención de errores en el diseño de interfaces de usuario?",
+   "a": "Es la serie de decisiones que evitan que la persona se equivoque.",
+   "quote": "La prevención de errores es el conjunto de decisiones que evitan que la persona se equivoque."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 3,
+   "q": "¿Por qué es mejor desactivar un botón que no se puede usar que mostrar un mensaje después?",
+   "a": "Previene el error antes de que ocurra, mientras que un mensaje después no evita el error.",
+   "quote": "Desactivar un botón que todavía no se puede usar previene el error mejor que un mensaje después."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 3,
+   "q": "¿Qué es la retroalimentación en el diseño de interfaces de usuario?",
+   "a": "Es la respuesta visible del sistema a cada acción del usuario.",
+   "quote": "La retroalimentación es la respuesta visible del sistema a cada acción."
+  }
+ ]
+}

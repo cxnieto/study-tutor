@@ -44,7 +44,18 @@ I tested it with 20 PDFs of my own university courses: programming, interfaces, 
 
 I also simulated a semester: 6 subjects, 720 cards and 110 days of reviews. The heaviest day had 100 reviews and a session takes 5 ms to prepare. Of 150 PDFs damaged on purpose, none stopped the program.
 
-`python evals/run_evals.py` checks the rules with a small course written for this repository. The [llm workflow](.github/workflows/llm.yml) measures how many cards of a real model are thrown away. It has not been run yet.
+`python evals/run_evals.py` checks the rules with a small course written for this repository. 
+
+### With a real model
+
+The [llm workflow](.github/workflows/llm.yml) writes cards about that course with models that run on CPU. I read [all the ones that stayed](evals/results).
+
+| Model | Written | Thrown away | Kept | Good, of the kept |
+| --- | ---: | ---: | ---: | ---: |
+| qwen2.5 1.5B | 19 | 4 | 15 | 13 |
+| qwen2.5 7B | 18 | 3 | 15 | 15 |
+
+One of the bad ones is false: "What is easier to remember? Remembering is easier than recognizing". The page says the opposite, and the check let it through because the words are the same. That is why the cards of a model always show the original sentence and a warning. Use the 7B or a bigger one.
 
 ## Safety
 

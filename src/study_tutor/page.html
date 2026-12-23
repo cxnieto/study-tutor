@@ -84,8 +84,8 @@ function ask() {
   const box = $("section", { id: "study", ariaLive: "polite" }, $("div", { className: "muted", textContent: [c.subject_name, c.topic && !c.question.includes(c.topic) && c.topic].filter(Boolean).join(" · ") }), $("p", { className: "q", textContent: c.question }));
   if (s.open) {
     box.append($("div", { className: "a", textContent: c.answer }));
-    const same = c.answer.includes(c.quote) || c.quote.includes(c.answer.slice(1));
-    box.append($("div", { className: "quote" }, same ? "" : `«${c.quote}» `, `${c.document_name}, `, pageLink(c.document, c.page, c.document_name)));
+    const model = c.source === "model", same = !model && (c.answer.includes(c.quote) || c.quote.includes(c.answer.slice(1)));
+    box.append($("div", { className: "quote" }, same ? "" : `«${c.quote}» `, `${c.document_name}, `, pageLink(c.document, c.page, c.document_name), model ? $("div", { textContent: "La escribió el modelo: compárala con la cita." }) : ""));
     const grade = (value, text, hint, key) => $("button", { type: "button", onclick: () => rate(value) }, text, $("small", {}, hint, " ", $("kbd", { textContent: key })));
     box.append($("div", { className: "push grades" }, grade("no", "No la sabía", "vuelve en un rato", 1), grade("almost", "A medias", "vuelve pronto", 2), grade("yes", "La sabía", "vuelve más tarde", 3)));
   } else box.append($("div", { className: "push" }, p("Respóndela en tu mente antes de mirar.", "muted"), $("button", { className: "main", type: "button", onclick: reveal }, "Ver respuesta ", $("kbd", { textContent: "espacio", style: "color:inherit;border-color:currentColor" }))));

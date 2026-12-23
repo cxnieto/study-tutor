@@ -1,0 +1,117 @@
+{
+ "model": "qwen2.5:1.5b",
+ "kept": 15,
+ "proposed": 19,
+ "without a real quote": 0,
+ "answer not in the quote": 4,
+ "repeated": 0,
+ "not JSON": 0,
+ "seconds": 94,
+ "cards": [
+  {
+   "file": "pilas-y-colas.md",
+   "page": 1,
+   "q": "¿Qué es una pila?",
+   "a": "Una pila es una estructura de datos donde el último elemento que entra es el primero que sale.",
+   "quote": "Una pila es una estructura de datos donde el último elemento que entra es el primero que sale. A ese orden se le llama LIFO."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 2,
+   "q": "¿Qué es la recursividad?",
+   "a": "La recursividad es la técnica en la que una función se llama a sí misma con un problema más pequeño.",
+   "quote": "Recursividad es la técnica en la que una función se llama a sí misma con un problema más pequeño."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 2,
+   "q": "¿Qué es un caso base en una función recursiva?",
+   "a": "Un caso base es la condición en la que deja de llamarse la función.",
+   "quote": "Cada llamada ocupa un marco en la pila de llamadas. Si no hay caso base, la memoria de esa pila se termina y el programa falla con un desbordamiento de pila."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 2,
+   "q": "¿Qué ocurre si una función recursiva no tiene un caso base?",
+   "a": "La función falla con un desbordamiento de pila.",
+   "quote": "Cada llamada ocupa un marco en la pila de llamadas. Si no hay caso base, la memoria de esa pila se termina y el programa falla con un desbordamiento de pila."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 3,
+   "q": "¿Qué es una cola?",
+   "a": "Una cola es una estructura de datos donde el primer elemento que entra es el primero que sale.",
+   "quote": "Una cola es una estructura de datos donde el primer elemento que entra es el primero que sale. A ese orden se le llama FIFO."
+  },
+  {
+   "file": "pilas-y-colas.md",
+   "page": 3,
+   "q": "¿Qué significa FIFO?",
+   "a": "FIFO significa First In, First Out, lo que significa que el primer elemento que entra es el primero que sale.",
+   "quote": "Una cola es una estructura de datos donde el primer elemento que entra es el primero que sale. A ese orden se le llama FIFO."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 1,
+   "q": "¿Qué es la percepción?",
+   "a": "La percepción es el proceso mediante el cual interpretamos lo que llega por los sentidos.",
+   "quote": "La percepción es el proceso con el que interpretamos lo que llega por los sentidos. En una interfaz importa sobre todo la percepción visual."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 1,
+   "q": "¿Qué hace la proximidad en la percepción?",
+   "a": "Los elementos que están cerca se ven como un grupo.",
+   "quote": "Proximidad: los elementos que están cerca se ven como un grupo."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 1,
+   "q": "¿Qué hace el contraste en la percepción?",
+   "a": "Lo que es distinto de su alrededor atrae la atención.",
+   "quote": "Contraste: lo que es distinto de su alrededor atrae la atención."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 2,
+   "q": "¿Qué es la memoria de trabajo?",
+   "a": "La memoria de trabajo es la que guarda por unos segundos la información que estamos usando.",
+   "quote": "La memoria de trabajo es la que guarda por unos segundos la información que estamos usando. Su capacidad es pequeña, así que una pantalla no debe obligar a recordar datos de la pantalla anterior."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 2,
+   "q": "¿Qué es más fácil de reconocer?",
+   "a": "Reconocer es más fácil que recordar.",
+   "quote": "Reconocer es más fácil que recordar. Por eso un menú con opciones visibles se aprende antes que una línea de comandos, donde hay que saber de memoria cada orden."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 2,
+   "q": "¿Qué es más fácil de recordar?",
+   "a": "Recordar es más fácil que reconocer.",
+   "quote": "Reconocer es más fácil que recordar. Por eso un menú con opciones visibles se aprende antes que una línea de comandos, donde hay que saber de memoria cada orden."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 3,
+   "q": "¿Qué es la prevención de errores?",
+   "a": "La prevención de errores es el conjunto de decisiones que evitan que la persona se equivoque.",
+   "quote": "La prevención de errores es el conjunto de decisiones que evitan que la persona se equivoque. Desactivar un botón que todavía no se puede usar previene el error mejor que un mensaje después."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 3,
+   "q": "¿Qué es la retroalimentación?",
+   "a": "La retroalimentación es la respuesta visible del sistema a cada acción.",
+   "quote": "La retroalimentación es la respuesta visible del sistema a cada acción. Sin ella, la persona repite el clic porque no sabe si funcionó."
+  },
+  {
+   "file": "interfaces.md",
+   "page": 3,
+   "q": "¿Qué es la accesibilidad?",
+   "a": "La accesibilidad es la cualidad que permite que personas con distintas capacidades usen el mismo producto.",
+   "quote": "La accesibilidad es la cualidad que permite que personas con distintas capacidades usen el mismo producto. Un texto con poco contraste deja fuera a quienes ven mal y también a cualquiera que esté bajo el sol."
+  }
+ ]
+}
