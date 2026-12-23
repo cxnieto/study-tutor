@@ -1,0 +1,37 @@
+name: llm
+
+# Writes cards with real models. It downloads them, so it only starts by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: JSON list of Ollama models
+        default: '["qwen2.5:1.5b", "qwen2.5:7b"]'
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.models) }}
+    env:
+      MODEL: ${{ matrix.model }}
+      STUDY_TUTOR_LLM: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: |
+          ollama list || nohup ollama serve > /dev/null 2>&1 &
+          timeout 60 sh -c "until ollama list 2> /dev/null; do sleep 1; done"
+      - run: ollama pull "$MODEL"
+      - run: python evals/run_evals.py --llm --out evals/results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ strategy.job-index }}
+          path: evals/results

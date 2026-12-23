@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>study-tutor</title>
+<style>
+  :root { color-scheme:light dark; --bg:#f6f7f9; --card:#fff; --line:#dde1e8; --text:#1b2130; --muted:#626b7d; --main:#2f55d4; --on:#fff; --soft:#e8edfb; --good:#1b7f5c; --mid:#96640a; --bad:#b4372f }
+  @media (prefers-color-scheme:dark) { :root { --bg:#11151d; --card:#1a202b; --line:#2d3644; --text:#e7eaf0; --muted:#98a2b5; --main:#8ea8ff; --on:#0e1424; --soft:#232d45; --good:#6cd3ab; --mid:#e2b45c; --bad:#f0938c } }
+  * { box-sizing:border-box } [hidden] { display:none !important }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,sans-serif }
+  nav { display:flex; gap:4px; align-items:center; border-bottom:1px solid var(--line); background:var(--card); padding:0 20px; overflow-x:auto }
+  nav a { color:var(--muted); text-decoration:none; padding:14px 12px; border-bottom:2px solid transparent; white-space:nowrap }
+  nav a[aria-current] { color:var(--text); border-color:var(--main); font-weight:600 }
+  main { overflow-wrap:anywhere; max-width:860px; margin:0 auto; padding:32px 20px 90px } h1 { font-size:24px; line-height:1.3; margin:0 0 6px } h2 { font-size:17px; margin:34px 0 10px } h3 { font-size:15px; margin:24px 0 6px }
+  p { margin:0 0 14px } .muted { color:var(--muted) } .bad { color:var(--bad) } a { color:var(--main) }
+  button,input { font:inherit } button { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:8px; padding:9px 16px; cursor:pointer; min-height:42px }
+  button.main { background:var(--main); border-color:var(--main); color:var(--on); font-weight:600 } button.text { border:0; background:none; color:var(--muted); padding:6px 8px; min-height:0 } button:hover { filter:brightness(1.05) } button:disabled { opacity:.55; cursor:default }
+  :focus-visible { outline:2px solid var(--main); outline-offset:2px }
+  input { border:1px solid var(--line); border-radius:8px; background:var(--card); color:inherit; padding:9px 12px; min-height:42px }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center } .grow { flex:1; min-width:200px }
+  .list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line) } .list > li { border-bottom:1px solid var(--line); padding:14px 0; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center }
+  .list strong { font-weight:600 }
+  #study { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:30px 28px; min-height:320px; display:flex; flex-direction:column }
+  #study .q { font-size:23px; line-height:1.4; font-weight:600; margin:14px 0 0; text-wrap:balance } #study .a { font-size:18px; white-space:pre-line; border-top:1px solid var(--line); margin-top:24px; padding-top:20px }
+  .quote { color:var(--muted); font-size:15px; margin-top:16px } .push { margin-top:auto; padding-top:26px }
+  .grades { display:grid; grid-template-columns:repeat(3,1fr); gap:10px } .grades button { padding:12px 6px } .grades small { display:block; color:var(--muted); font-weight:400 }
+  .bar { height:4px; background:var(--line); border-radius:2px; margin-bottom:20px } .bar i { display:block; height:100%; background:var(--main); border-radius:2px; transition:width .2s }
+  kbd { font:12px ui-monospace,monospace; border:1px solid var(--line); border-radius:4px; padding:0 5px; color:var(--muted) }
+  .drop { border:1.5px dashed var(--line); border-radius:12px; padding:24px; text-align:center } .drop.over { border-color:var(--main); background:var(--soft) }
+  .days { display:flex; gap:4px; align-items:flex-end; height:120px } .days div { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; font-size:12px; color:var(--muted); height:100%; min-width:0 } .days i { width:100%; background:var(--main); border-radius:3px 3px 0 0; min-height:1px }
+  mark { background:var(--soft); color:inherit; border-radius:3px } dt { font-weight:600; margin-top:12px } dd { margin:0; white-space:pre-line } .page { font-size:13px; color:var(--muted); font-weight:400 }
+  @media (max-width:560px) { #study { padding:22px 18px } #study .q { font-size:20px } kbd { display:none } }
+  @media (prefers-reduced-motion:reduce) { .bar i { transition:none } }
+  @media print { nav,.noprint { display:none !important } body { background:#fff; color:#000 } main { max-width:none; padding:0 } dt { break-after:avoid } }
+</style>
+<nav aria-label="Secciones"><a href="#/">Hoy</a><a href="#/search">Buscar</a><a href="#/progress">Progreso</a></nav>
+<main id="out" tabindex="-1"></main>
+<script>
+const $ = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children.filter(c => c != null && c !== false)); return e; };
+const out = document.querySelector("#out"), p = (text, className = "") => $("p", { textContent: text, className });
+const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+let session = null, timer = 0;
+
+async function api(path, method = "GET", body) {
+  const raw = body instanceof Blob;
+  const r = await fetch(`/api/${path}`, { method, headers: body && !raw ? { "Content-Type": "application/json" } : {}, body: raw ? body : body && JSON.stringify(body) }).catch(() => { throw new Error("el programa está cerrado, ábrelo otra vez"); });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(typeof data.detail === "string" ? data.detail : `Error ${r.status}`), { status: r.status });
+  return data;
+}
+const button = (textContent, onclick, className = "") => $("button", { textContent, onclick, className, type: "button" });
+const show = (...nodes) => { out.replaceChildren(...nodes.filter(Boolean)); };
+const pageLink = (doc, page, name) => /\.pdf$/i.test(name) ? $("a", { href: `/api/documents/${doc}/file#page=${page}`, target: "_blank", rel: "noopener", textContent: `página ${page}` }) : document.createTextNode(`página ${page}`);
+
+async function home() {
+  const subjects = await api("subjects");
+  const due = subjects.reduce((n, s) => n + s.due, 0), fresh = subjects.reduce((n, s) => n + s.new, 0);
+  const name = $("input", { placeholder: "Nombre de la materia", maxLength: 80, required: true, className: "grow", ariaLabel: "Nombre de la materia" });
+  const add = $("form", { className: "row", onsubmit: async e => { e.preventDefault(); location.hash = `#/subject/${(await api("subjects", "POST", { name: name.value })).id}`; } }, name, $("button", { textContent: "Crear materia" }));
+  if (!subjects.length) return show($("h1", { textContent: "Empieza con una materia" }), p("Agrega los PDF, Word o PowerPoint de la clase. De ahí salen la guía y las tarjetas, y nada sale de tu computadora.", "muted"), add);
+  show(
+    $("h1", { textContent: due + fresh ? `${many(due + fresh, "tarjeta", "tarjetas")} para hoy` : "Ya terminaste por hoy" }),
+    p(due + fresh ? `${many(due, "repaso", "repasos")} y ${many(fresh, "nueva", "nuevas")}. Las materias salen mezcladas.` : "Lo siguiente aparecerá aquí cuando toque.", "muted"),
+    due + fresh ? $("div", { className: "row" }, button("Repasar", () => location.hash = "#/study", "main")) : null,
+    $("h2", { textContent: "Materias" }),
+    $("ul", { className: "list" }, ...subjects.map(s => $("li", {},
+      $("div", { className: "grow" }, $("a", { href: `#/subject/${s.id}` }, $("strong", { textContent: s.name })), $("div", { className: "muted", textContent: [s.exam && examText(s.exam), `${s.started} de ${s.cards} vistas`, s.remembered != null && `recuerdas cerca del ${Math.round(s.remembered * 100)}%`].filter(Boolean).join(" · ") })),
+      s.due + s.new ? button(`Repasar ${s.due + s.new}`, () => location.hash = `#/study/${s.id}`) : $("span", { className: "muted", textContent: "al día" })))),
+    $("h2", { textContent: "Otra materia" }), add);
+}
+function examText(day) {
+  const n = Math.round((new Date(`${day}T12:00`) - new Date(new Date().setHours(12, 0, 0, 0))) / 864e5);
+  return n < 0 ? "examen pasado" : n === 0 ? "examen hoy" : `examen en ${many(n, "día", "días")}`;
+}
+
+async function study(subject) {
+  const cards = await api(`session${subject ? `?subject=${subject}` : ""}`);
+  session = { cards, total: cards.length, done: 0, open: false, graded: new Set(), again: 0 };
+  ask();
+}
+function ask() {
+  const s = session, c = s.cards[0];
+  if (!c) { session = null; return show($("h1", { textContent: s.total ? "Listo por ahora" : "No hay nada que repasar" }), s.total ? p(`Viste ${many(s.total, "tarjeta", "tarjetas")}${s.again ? ` y ${s.again} las repetiste hasta recordarlas` : ""}.`, "muted") : null, $("div", { className: "row" }, button("Volver", () => location.hash = "#/", "main"), s.total >= 30 ? button("Seguir con más", route) : null)); }
+  const box = $("section", { id: "study", ariaLive: "polite" }, $("div", { className: "muted", textContent: [c.subject_name, c.topic && !c.question.includes(c.topic) && c.topic].filter(Boolean).join(" · ") }), $("p", { className: "q", textContent: c.question }));
+  if (s.open) {
+    box.append($("div", { className: "a", textContent: c.answer }));
+    const same = c.answer.includes(c.quote) || c.quote.includes(c.answer.slice(1));
+    box.append($("div", { className: "quote" }, same ? "" : `«${c.quote}» `, `${c.document_name}, `, pageLink(c.document, c.page, c.document_name)));
+    const grade = (value, text, hint, key) => $("button", { type: "button", onclick: () => rate(value) }, text, $("small", {}, hint, " ", $("kbd", { textContent: key })));
+    box.append($("div", { className: "push grades" }, grade("no", "No la sabía", "vuelve en un rato", 1), grade("almost", "A medias", "vuelve pronto", 2), grade("yes", "La sabía", "vuelve más tarde", 3)));
+  } else box.append($("div", { className: "push" }, p("Respóndela en tu mente antes de mirar.", "muted"), $("button", { className: "main", type: "button", onclick: reveal }, "Ver respuesta ", $("kbd", { textContent: "espacio", style: "color:inherit;border-color:currentColor" }))));
+  show($("div", { className: "bar", role: "progressbar", ariaLabel: "Avance", ariaValueNow: s.done, ariaValueMax: s.total }, $("i", { style: `width:${s.done / s.total * 100}%` })), box,
+    $("div", { className: "row", style: "margin-top:12px" }, s.graded.size ? button("Deshacer", undo, "text") : null, button("Editar", () => edit(c), "text"), button("No mostrar más", async () => { await api(`cards/${c.id}`, "PATCH", { hidden: true }); s.cards.shift(); s.total--; s.open = false; ask(); }, "text")));
+}
+function reveal() { session.open = true; ask(); }
+async function rate(value) {
+  const s = session, c = s.cards[0];
+  if (s.busy) return;
+  s.busy = true;
+  try { if (!s.graded.has(c.id)) await api(`cards/${c.id}/review`, "POST", { answer: value, seen: c.due }); }
+  catch (e) { if (e.status !== 409) return out.append($("p", { className: "bad", role: "alert", textContent: `No se guardó: ${e.message}. La tarjeta sigue aquí.` })); }
+  finally { s.busy = false; }
+  s.cards.shift();
+  if (!s.graded.has(c.id)) { s.graded.add(c.id); s.last = c; if (value === "no") s.again++; }
+  if (value === "no") s.cards.splice(Math.min(4, s.cards.length), 0, c); else s.done++;
+  s.open = false; ask();
+}
+async function undo() { await api("undo", "POST"); const s = session, c = s.last; if (!c) return; const waiting = s.cards.some(x => x.id === c.id); s.cards = [c, ...s.cards.filter(x => x.id !== c.id)]; if (!waiting) s.done--; else s.again--; s.graded.delete(c.id); s.last = null; s.open = true; ask(); }
+function edit(c) {
+  const q = $("input", { value: c.question, style: "width:100%", ariaLabel: "Pregunta" }), a = $("textarea", { value: c.answer, rows: 7, style: "width:100%;font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit", ariaLabel: "Respuesta" });
+  const problem = $("p", { className: "bad", role: "alert" });
+  show($("h1", { textContent: "Editar tarjeta" }), problem, $("form", { onsubmit: async e => { e.preventDefault(); try { await api(`cards/${c.id}`, "PATCH", { question: q.value, answer: a.value }); Object.assign(c, { question: q.value, answer: a.value }); ask(); } catch (x) { problem.textContent = x.message; } } }, $("p", {}, q), $("p", {}, a), $("div", { className: "row" }, $("button", { className: "main", textContent: "Guardar" }), button("Cancelar", ask))));
+}
+document.addEventListener("keydown", e => {
+  const other = e.target.closest?.("button,a") && !e.target.closest("#study");
+  if (!session?.cards.length || !document.querySelector("#study") || other || e.repeat || /INPUT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!session.open && (e.key === " " || e.key === "Enter")) { e.preventDefault(); reveal(); }
+  else if (session.open && "123".includes(e.key)) rate(["no", "almost", "yes"][e.key - 1]);
+});
+
+async function subject(id) {
+  const [all, guide, state] = await Promise.all([api("subjects"), api(`subjects/${id}/guide`), api("writer")]);
+  const s = all.find(x => x.id === id), note = $("div", { role: "status" });
+  const picker = $("input", { type: "file", multiple: true, accept: ".pdf,.docx,.pptx,.md,.txt", hidden: true, onchange: () => send(picker.files) });
+  const drop = $("div", { className: "drop noprint", ondragover: e => { e.preventDefault(); drop.classList.add("over"); }, ondragleave: () => drop.classList.remove("over"), ondrop: e => { e.preventDefault(); drop.classList.remove("over"); send(e.dataTransfer.files); } }, p("Arrastra aquí los archivos de la clase"), button("Elegir archivos", () => picker.click()), picker, note);
+  async function send(files) {
+    const problems = []; let made = 0;
+    for (const f of files) { note.replaceChildren(p(`Leyendo ${f.name}…`, "muted")); try { made += (await api(`subjects/${id}/files/${encodeURIComponent(f.name)}`, "PUT", f)).cards; } catch (e) { problems.push(`${f.name}: ${e.message}`); } }
+    await subject(id); out.querySelector("[role=status]").replaceChildren(p(`${many(made, "tarjeta nueva", "tarjetas nuevas")}.`), ...problems.map(x => p(x, "bad")));
+  }
+  const exam = $("input", { type: "date", value: s.exam || "", id: "exam", onchange: async () => { await api(`subjects/${id}/exam`, "PUT", { day: exam.value || null }); subject(id); } });
+  const writer = d => {
+    if (state.document !== d.id) return button("Más tarjetas con el modelo", async e => { e.target.disabled = true; try { await api(`documents/${d.id}/write`, "POST"); subject(id); } catch (x) { alertText(e.target, x.message); } });
+    if (state.running) { clearTimeout(timer); timer = setTimeout(() => location.hash === `#/subject/${id}` && subject(id), 3000); return $("span", { className: "muted", textContent: `Escribiendo, página ${state.page} de ${d.pages}…` }); }
+    return $("span", { className: state.problem ? "bad" : "muted", textContent: state.problem ? `El modelo no respondió: ${state.problem}` : `${state.added} agregadas, ${state.counts["proposed"] - state.added} descartadas por no poder comprobarse` });
+  };
+  show(
+    $("h1", { textContent: s.name }), p(`${many(s.cards, "tarjeta", "tarjetas")}, ${s.started} vistas${s.exam ? ` · ${examText(s.exam)}` : ""}`, "muted"),
+    $("div", { className: "row noprint" }, s.due + s.new ? button(`Repasar ${s.due + s.new}`, () => location.hash = `#/study/${id}`, "main") : null, s.cards ? button("Imprimir guía", () => print()) : null, $("label", { htmlFor: "exam", textContent: "Examen" }), exam),
+    $("h2", { textContent: "Archivos", className: "noprint" }), drop,
+    s.documents.length ? $("ul", { className: "list noprint", style: "border:0" }, ...s.documents.map(d => $("li", {}, $("span", { className: "grow" }, d.name, $("span", { className: "muted", textContent: ` · ${many(d.pages, "página", "páginas")}` })), writer(d), sure("Quitar", "Se borran sus tarjetas. Quitar", async () => { await api(`documents/${d.id}`, "DELETE"); subject(id); })))) : null,
+    s.cards ? $("h2", { textContent: "Guía" }) : null,
+    ...guide.documents.filter(d => d.cards.length).flatMap(d => [$("h3", { textContent: d.name.replace(/\.\w+$/, "") }), $("dl", {}, ...d.cards.flatMap(c => [$("dt", {}, c.question + " ", $("span", { className: "page" }, "(", pageLink(d.id, c.page, d.name), ")")), $("dd", { textContent: c.answer })]))]),
+    guide.hidden.length ? $("details", { className: "noprint", style: "margin-top:34px" }, $("summary", { textContent: many(guide.hidden.length, "tarjeta oculta", "tarjetas ocultas") }), $("ul", { className: "list" }, ...guide.hidden.map(c => $("li", {}, $("span", { className: "grow", textContent: c.question }), button("Mostrar", async () => { await api(`cards/${c.id}`, "PATCH", { hidden: false }); subject(id); }))))) : null,
+    $("p", { className: "noprint", style: "margin-top:50px" }, sure("Eliminar materia", "Se borran sus tarjetas y tu avance. Eliminar", async () => { await api(`subjects/${id}`, "DELETE"); location.hash = "#/"; })));
+}
+const sure = (text, warning, action) => button(text, e => { const b = e.target; if (b.dataset.sure) return action(); b.dataset.sure = 1; b.textContent = warning; b.classList.add("bad"); }, "text");
+const alertText = (node, text) => node.replaceWith($("span", { className: "bad", textContent: text }));
+
+function search() {
+  const list = $("ul", { className: "list" }), q = $("input", { type: "search", className: "grow", placeholder: "Una palabra o una frase", ariaLabel: "Buscar en tus archivos" });
+  let last = 0;
+  q.oninput = async () => {
+    const mine = ++last, found = q.value.trim() ? await api(`search?q=${encodeURIComponent(q.value)}`) : [];
+    if (mine !== last) return;
+    list.replaceChildren(...(found.length || !q.value.trim() ? found : []).map(r => $("li", {}, $("div", {}, $("div", { className: "muted" }, `${r.subject} · ${r.name}, `, pageLink(r.document, r.page, r.name)), $("div", {}, ...r.text.split(/[\u0002\u0003]/).map((t, i) => i % 2 ? $("mark", { textContent: t }) : t))))));
+    if (!found.length && q.value.trim()) list.append($("li", { className: "muted", textContent: "No aparece en tus archivos." }));
+  };
+  show($("h1", { textContent: "Buscar en tus archivos" }), $("div", { className: "row", style: "margin:14px 0 20px" }, q), list); q.focus();
+}
+
+async function progress() {
+  const d = await api("progress"), day = x => new Date(`${x}T12:00`).toLocaleDateString("es", { day: "numeric" });
+  const bars = (rows, label) => { const top = Math.max(1, ...rows.map(r => r.n)); return $("div", { className: "days", role: "img", ariaLabel: `${label}: ${rows.map(r => `${day(r.day)}, ${r.n}`).join("; ")}` }, ...rows.map(r => $("div", {}, r.n || "", $("i", { style: `height:${r.n / top * 76}%` }), day(r.day)))); };
+  show($("h1", { textContent: "Progreso" }), p(d.remembered == null ? "Cuando repases tarjetas ya vistas, aquí saldrá cuánto recuerdas." : `En los últimos 30 días recordaste el ${Math.round(d.remembered * 100)}% de los repasos. El plan apunta al 90%.`, "muted"), $("h2", { textContent: "Tarjetas respondidas, últimos 14 días" }), bars(d.done, "Respondidas"), $("h2", { textContent: "Repasos que vienen, 14 días" }), bars(d.coming, "Por repasar"));
+}
+
+async function route() {
+  clearTimeout(timer); session = null;
+  const [, name = "", id] = location.hash.split("/");
+  document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === `#/${["search", "progress"].includes(name) ? name : ""}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  try { await ({ study: () => study(id && +id), subject: () => subject(+id), search, progress }[name] || home)(); } catch (e) { show(p(e.message, "bad"), button("Volver a intentar", route)); }
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+</script>
+</html>
