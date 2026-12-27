@@ -356,3 +356,47 @@ def test_the_model_works_in_the_background(http):
             break
         time.sleep(0.02)
     assert state["problem"] == "no model here"
+
+
+def paper(lines, angle=0):
+    from PIL import Image, ImageDraw, ImageFont
+
+    image = Image.new("RGB", (1240, 800), "white")
+    for i, line in enumerate(lines):
+        ImageDraw.Draw(image).text((90, 100 + i * 70), line, font=ImageFont.load_default(30), fill="black")
+    return image.rotate(angle, Image.Resampling.BICUBIC, fillcolor="white")
+
+
+NOTES = ["Listas", "Un nodo es una caja que guarda un dato en la memoria."]
+
+
+def test_reads_a_photo_and_shows_it(tmp_path, store):
+    pytest.importorskip("legible")
+    paper(NOTES, angle=2).save(tmp_path / "foto.jpg")
+    subject = store.subject("Datos")
+    added = store.add(subject, tmp_path / "foto.jpg")
+    assert added["cards"] >= 1
+    assert any(c["question"] == "¿Qué es un nodo?" for c in store.session(subject))
+    shown = TestClient(create_app(store)).get(f"/api/documents/{added['document']}/file")
+    assert shown.headers["content-type"] == "image/jpeg"
+
+
+def test_a_pdf_with_text_and_photocopies(tmp_path):
+    pytest.importorskip("legible")
+    from pypdf import PdfReader, PdfWriter
+
+    pdf(tmp_path / "text.pdf", ["Una pila es una estructura donde el ultimo que entra sale primero."])
+    paper(NOTES).save(tmp_path / "scan.pdf", resolution=150)
+    both = PdfWriter()
+    for name in ("text.pdf", "scan.pdf"):
+        both.append(PdfReader(tmp_path / name))
+    both.write(tmp_path / "both.pdf")
+    first, second = read(tmp_path / "both.pdf")
+    assert "Una pila" in first.text and "Un nodo es una caja" in second.text and second.number == 2
+
+
+def test_a_page_that_is_read_badly_gives_nothing(tmp_path):
+    pytest.importorskip("legible")
+    paper([]).save(tmp_path / "blank.png")
+    with pytest.raises(Unreadable, match="no tiene texto"):
+        read(tmp_path / "blank.png")

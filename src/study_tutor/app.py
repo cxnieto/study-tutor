@@ -19,6 +19,13 @@ from .store import Stale, Store
 
 PAGE = Path(__file__).with_name("page.html")
 MAX_FILE = 300_000_000
+SHOWN = {
+    ".pdf": "application/pdf",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+}
 LOCAL = {"127.0.0.1", "localhost", "[::1]", "testserver"}
 
 
@@ -101,6 +108,10 @@ def create_app(store: Store, ask: Callable[[list[dict]], str] | None = None) -> 
     @app.get("/")
     def home() -> HTMLResponse:
         return HTMLResponse(PAGE.read_text("utf-8"))
+
+    @app.get("/font.woff2")
+    def font() -> FileResponse:
+        return FileResponse(PAGE.with_name("font.woff2"), media_type="font/woff2")
 
     @app.get("/api/subjects")
     def subjects() -> list[dict]:
@@ -188,9 +199,10 @@ def create_app(store: Store, ask: Callable[[list[dict]], str] | None = None) -> 
     @app.get("/api/documents/{document}/file")
     def file(document: int):
         path = store.file(document)
-        if path.suffix.lower() != ".pdf":
-            raise HTTPException(404, "aquí solo se abren PDF")
-        return FileResponse(path, media_type="application/pdf", content_disposition_type="inline", filename=path.name)
+        kind = SHOWN.get(path.suffix.lower())
+        if not kind:
+            raise HTTPException(404, "aquí solo se abren PDF e imágenes")
+        return FileResponse(path, media_type=kind, content_disposition_type="inline", filename=path.name)
 
     return app
 

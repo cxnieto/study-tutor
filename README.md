@@ -21,6 +21,8 @@ To add many at once, give it a folder. If the courses have a folder called "Mate
 study-tutor "C:\Users\me\OneDrive\University\Year 4"
 ```
 
+For photocopies and photos of printed notes, install it with `pip install -e ".[scans]"`. They are read on your computer by [legible](https://github.com/cxnieto/legible).
+
 ## What it does
 
 - **Cards by rules.** It finds definitions ("A stack is…", "Push: adds…") and makes a question for each one. For each slide with a title it also asks what you remember of the whole topic.
@@ -64,7 +66,7 @@ The server only listens on this computer and rejects requests that come from oth
 ## Limits
 
 - You can edit and hide cards, but not write new ones yet.
-- It does not read scans. They need OCR first.
+- It reads printed scans and photos, not handwriting. A page that is read badly is left out, because a card with a wrong word teaches it wrong.
 - In Word files the page number is approximate, because Word decides the pages when it opens them.
 - The check of the quote stops invented cards, not one that explains a real sentence badly.
 - The plan uses the general parameters of FSRS. It does not adjust them to each person yet.

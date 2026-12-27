@@ -6,10 +6,15 @@ import re
 import zipfile
 from collections import Counter
 from dataclasses import dataclass
+from functools import cache
+from importlib.util import find_spec
 from pathlib import Path
 from xml.etree import ElementTree
 
-KINDS = {".pdf", ".docx", ".pptx", ".md", ".txt"}
+IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
+# Photos of the board or of a photocopy need the reader of scans, which is optional.
+SEES = find_spec("legible") is not None
+KINDS = {".pdf", ".docx", ".pptx", ".md", ".txt"} | (IMAGES if SEES else set())
 MAX_UNZIPPED = 200_000_000
 BULLET = re.compile(r"^[\s•●○▪■◦‣⁃∙·\uf0b7\uf0a7\uf0d8➢➔→*-]+(?=\S)")
 SPACED = re.compile(r"(?:\b\w ){4,}\w\b")
@@ -34,7 +39,7 @@ class Page:
 def read(path: Path) -> list[Page]:
     kind = path.suffix.lower()
     try:
-        raw = {".pdf": _pdf, ".docx": _docx, ".pptx": _pptx}.get(kind, _plain)(path)
+        raw = _seen(path) if kind in IMAGES else {".pdf": _pdf, ".docx": _docx, ".pptx": _pptx}.get(kind, _plain)(path)
     except Unreadable:
         raise
     except Exception as e:
@@ -42,7 +47,9 @@ def read(path: Path) -> list[Page]:
     pages = _without_repeated([[line for part in page if (line := _tidy(part))] for page in raw])
     found = [Page(i, tuple(_joined(lines))) for i, lines in enumerate(pages, 1) if lines]
     if not found or (kind == ".pdf" and sum(len(p.text) for p in found) < 20 * len(raw)):
-        raise Unreadable(f"{path.name} no tiene texto, seguramente es un escaneo")
+        raise Unreadable(
+            f"{path.name} no tiene texto que se pueda leer" + ("" if SEES else ", seguramente es un escaneo")
+        )
     return found
 
 
@@ -52,7 +59,27 @@ def _pdf(path: Path) -> list[list[str]]:
     reader = PdfReader(path)
     if reader.is_encrypted and not reader.decrypt(""):
         raise Unreadable(f"{path.name} tiene contraseña")
-    return [(page.extract_text() or "").splitlines() for page in reader.pages]
+    pages = [(page.extract_text() or "").splitlines() for page in reader.pages]
+    # In the same file some pages can be text and others photocopies.
+    empty = [i for i, lines in enumerate(pages, 1) if len("".join(lines).strip()) < 15]
+    if empty and SEES:
+        for i, lines in zip(empty, _seen(path, empty), strict=True):
+            pages[i - 1] = lines or pages[i - 1]
+    return pages
+
+
+def _seen(path: Path, only: list[int] | None = None) -> list[list[str]]:
+    """The text of scanned pages. A page that is read badly gives nothing: a card with a wrong word teaches it wrong."""
+    from legible import read as look
+
+    return [p.text.splitlines() if p.sure > 0.85 else [] for p in look(path, _reader(), only=only).pages]
+
+
+@cache
+def _reader():
+    from legible import Reader
+
+    return Reader()
 
 
 def _zip(path: Path, want: str) -> dict[str, bytes]:

@@ -2,38 +2,48 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>study-tutor</title>
+<title>Study Tutor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232540c8'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='%23fff'/%3E%3Cpath d='M6 13h20' stroke='%23e4574c' stroke-width='1.6'/%3E%3Cpath d='M9 17h14M9 20.5h9' stroke='%23c5d0e3' stroke-width='1.4'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme:light dark; --bg:#f6f7f9; --card:#fff; --line:#dde1e8; --text:#1b2130; --muted:#626b7d; --main:#2f55d4; --on:#fff; --soft:#e8edfb; --good:#1b7f5c; --mid:#96640a; --bad:#b4372f }
-  @media (prefers-color-scheme:dark) { :root { --bg:#11151d; --card:#1a202b; --line:#2d3644; --text:#e7eaf0; --muted:#98a2b5; --main:#8ea8ff; --on:#0e1424; --soft:#232d45; --good:#6cd3ab; --mid:#e2b45c; --bad:#f0938c } }
+  @font-face { font-family:Bricolage; src:url(/font.woff2) format("woff2"); font-weight:200 800; font-display:swap }
+  :root { color-scheme:light dark; --bg:#dfe7f4; --card:#fff; --line:#c5d0e3; --rule:#dce6f5; --text:#18213a; --muted:#54607c; --main:#2540c8; --on:#fff; --soft:#e5ebff; --margin:#e4574c; --tab:#f7c948; --tabtext:#3d2f00; --good:#13704d; --mid:#875600; --bad:#b02f27 }
+  @media (prefers-color-scheme:dark) { :root { --bg:#10172a; --card:#1b2540; --line:#324067; --rule:#263254; --text:#eaeffc; --muted:#a4b1d3; --main:#9db1ff; --on:#0e1630; --soft:#273563; --margin:#f0776d; --tab:#e2b53a; --tabtext:#261d00; --good:#74dcb3; --mid:#eabf6b; --bad:#ff9d94 } }
   * { box-sizing:border-box } [hidden] { display:none !important }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,sans-serif }
-  nav { display:flex; gap:4px; align-items:center; border-bottom:1px solid var(--line); background:var(--card); padding:0 20px; overflow-x:auto }
-  nav a { color:var(--muted); text-decoration:none; padding:14px 12px; border-bottom:2px solid transparent; white-space:nowrap }
-  nav a[aria-current] { color:var(--text); border-color:var(--main); font-weight:600 }
-  main { overflow-wrap:anywhere; max-width:860px; margin:0 auto; padding:32px 20px 90px } h1 { font-size:24px; line-height:1.3; margin:0 0 6px } h2 { font-size:17px; margin:34px 0 10px } h3 { font-size:15px; margin:24px 0 6px }
-  p { margin:0 0 14px } .muted { color:var(--muted) } .bad { color:var(--bad) } a { color:var(--main) }
-  button,input { font:inherit } button { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:8px; padding:9px 16px; cursor:pointer; min-height:42px }
-  button.main { background:var(--main); border-color:var(--main); color:var(--on); font-weight:600 } button.text { border:0; background:none; color:var(--muted); padding:6px 8px; min-height:0 } button:hover { filter:brightness(1.05) } button:disabled { opacity:.55; cursor:default }
-  :focus-visible { outline:2px solid var(--main); outline-offset:2px }
-  input { border:1px solid var(--line); border-radius:8px; background:var(--card); color:inherit; padding:9px 12px; min-height:42px }
-  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center } .grow { flex:1; min-width:200px }
-  .list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line) } .list > li { border-bottom:1px solid var(--line); padding:14px 0; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.55 Bricolage,system-ui,sans-serif }
+  nav { display:flex; gap:6px; align-items:center; padding:14px max(20px,calc(50vw - 500px)) 0; overflow-x:auto } nav strong { margin-right:auto; font-size:21px; font-weight:800; letter-spacing:-.03em }
+  nav a { color:var(--muted); text-decoration:none; padding:8px 14px; border-radius:8px; white-space:nowrap; font-weight:500 } nav a:hover { color:var(--text) }
+  nav a[aria-current] { color:var(--on); background:var(--main); font-weight:600 }
+  main { overflow-wrap:anywhere; max-width:1040px; margin:0 auto; padding:38px 20px 100px; outline:0 } h1 { font-size:clamp(34px,5vw,54px); line-height:1.02; letter-spacing:-.04em; font-weight:800; margin:0 0 12px; text-wrap:balance } h2 { font-size:22px; letter-spacing:-.02em; margin:44px 0 14px } h3 { font-size:18px; margin:28px 0 8px }
+  p { margin:0 0 16px } .muted { color:var(--muted) } .bad { color:var(--bad) } a { color:var(--main); text-underline-offset:3px }
+  button,input { font:inherit } button { border:2px solid var(--text); background:var(--card); color:var(--text); border-radius:9px; padding:8px 18px; cursor:pointer; min-height:44px; font-weight:600 }
+  button.main { background:var(--main); border-color:var(--main); color:var(--on); font-weight:700 } button.text { border:0; background:none; color:var(--muted); padding:6px 8px; min-height:0; font-weight:500; text-decoration:underline; text-underline-offset:3px } button:hover { filter:brightness(1.07) } button:disabled { opacity:.55; cursor:default }
+  :focus-visible { outline:3px solid var(--main); outline-offset:2px }
+  input { border:2px solid var(--line); border-radius:9px; background:var(--card); color:inherit; padding:8px 13px; min-height:44px } input::placeholder { color:var(--muted); opacity:1 }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center } .grow { flex:1; min-width:200px }
+  .today { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:30px; align-items:center } .today .main { font-size:20px; padding:14px 40px }
+  .pile { position:relative; height:230px } .pile i { position:absolute; left:20px; right:20px; bottom:calc(14px + var(--n) * 13px); height:150px; border-radius:9px; background:linear-gradient(var(--card) 34px,var(--margin) 34px 36px,transparent 36px),repeating-linear-gradient(var(--card) 0 22px,var(--rule) 22px 24px); box-shadow:0 1px 0 var(--line),0 6px 14px #10204018; transform:rotate(calc((var(--n) - 2) * 1.3deg)) }
+  .subjects { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:34px 20px; padding-top:20px }
+  .subjects > li { position:relative; display:flex; flex-direction:column; gap:14px; min-height:158px; padding:20px 22px; border-radius:0 12px 12px 12px; background:var(--card) } .subjects > li::before { content:""; position:absolute; left:0; top:-17px; width:134px; height:18px; border-radius:9px 9px 0 0; background:var(--card) }
+  .subjects > li.due { border-top-left-radius:0 } .subjects > li.due::before { background:var(--tab) } .subjects .due-text { position:absolute; left:13px; top:-17px; font-size:13px; line-height:19px; font-weight:700; color:var(--tabtext) }
+  .subjects a { color:inherit; text-decoration:none } .subjects a:hover { text-decoration:underline } .subjects strong { font-size:21px; line-height:1.2; letter-spacing:-.02em; font-weight:700 } .subjects .foot button { white-space:nowrap } .subjects .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .seen { height:7px; border-radius:4px; background:var(--rule); overflow:hidden } .seen i { display:block; height:100%; background:var(--main) }
+  .list { list-style:none; margin:0; padding:4px 22px; border-radius:12px; background:var(--card) } .list > li { border-bottom:1px solid var(--rule); padding:14px 0; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center } .list > li:last-child { border:0 } .list:empty { display:none }
   .list strong { font-weight:600 }
-  #study { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:30px 28px; min-height:320px; display:flex; flex-direction:column }
-  #study .q { font-size:23px; line-height:1.4; font-weight:600; margin:14px 0 0; text-wrap:balance } #study .a { font-size:18px; white-space:pre-line; border-top:1px solid var(--line); margin-top:24px; padding-top:20px }
-  .quote { color:var(--muted); font-size:15px; margin-top:16px } .push { margin-top:auto; padding-top:26px }
-  .grades { display:grid; grid-template-columns:repeat(3,1fr); gap:10px } .grades button { padding:12px 6px } .grades small { display:block; color:var(--muted); font-weight:400 }
-  .bar { height:4px; background:var(--line); border-radius:2px; margin-bottom:20px } .bar i { display:block; height:100%; background:var(--main); border-radius:2px; transition:width .2s }
-  kbd { font:12px ui-monospace,monospace; border:1px solid var(--line); border-radius:4px; padding:0 5px; color:var(--muted) }
-  .drop { border:1.5px dashed var(--line); border-radius:12px; padding:24px; text-align:center } .drop.over { border-color:var(--main); background:var(--soft) }
-  .days { display:flex; gap:4px; align-items:flex-end; height:120px } .days div { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; font-size:12px; color:var(--muted); height:100%; min-width:0 } .days i { width:100%; background:var(--main); border-radius:3px 3px 0 0; min-height:1px }
-  mark { background:var(--soft); color:inherit; border-radius:3px } dt { font-weight:600; margin-top:12px } dd { margin:0; white-space:pre-line } .page { font-size:13px; color:var(--muted); font-weight:400 }
-  @media (max-width:560px) { #study { padding:22px 18px } #study .q { font-size:20px } kbd { display:none } }
+  #study { max-width:820px; margin:0 auto; background:linear-gradient(var(--card) 62px,var(--margin) 62px 64px,transparent 64px),repeating-linear-gradient(var(--card) 0 34px,var(--rule) 34px 36px); border-radius:14px; padding:19px 34px 30px; min-height:430px; display:flex; flex-direction:column; box-shadow:0 1px 0 var(--line),0 9px 0 -5px var(--card),0 10px 0 -5px var(--line),0 18px 0 -10px var(--card),0 19px 0 -10px var(--line),0 26px 44px #10204026 }
+  #study .q { font-size:clamp(24px,3.4vw,33px); line-height:36px; font-weight:700; letter-spacing:-.02em; margin:30px 0 0; text-wrap:balance } #study .a { font-size:19px; line-height:36px; white-space:pre-line; margin-top:39px }
+  .quote { color:var(--muted); font-size:16px; line-height:36px; margin-top:1px } .push { margin-top:auto; padding-top:32px } .push p { background:var(--card); width:fit-content }
+  .grades { display:grid; grid-template-columns:repeat(3,1fr); gap:12px } .grades button { padding:12px 6px } .grades button:nth-child(1) { border-color:var(--bad); color:var(--bad) } .grades button:nth-child(2) { border-color:var(--mid); color:var(--mid) } .grades button:nth-child(3) { border-color:var(--good); color:var(--good) } .grades small { display:block; color:var(--muted); font-weight:400 }
+  .bar { max-width:820px; height:8px; background:var(--card); border-radius:4px; margin:0 auto 22px; overflow:hidden } .bar i { display:block; height:100%; background:var(--main); border-radius:4px; transition:width .25s } .under { max-width:820px; margin:34px auto 0; justify-content:center }
+  kbd { font:600 12px Bricolage,sans-serif; border:1px solid var(--line); border-radius:4px; padding:0 6px; color:var(--muted) }
+  .drop { border:2px dashed var(--muted); border-radius:12px; padding:28px; text-align:center } .drop + .list { margin-top:14px } .drop.over { border-color:var(--main); background:var(--soft) } .drop p:first-child { font-size:19px; font-weight:600; margin-bottom:4px }
+  .days { display:flex; gap:6px; align-items:flex-end; height:180px; padding:18px 18px 12px; border-radius:12px; background:var(--card) } .days div { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; font-size:14px; color:var(--muted); height:100%; min-width:0 } .days i { width:100%; max-width:44px; background:var(--main); border-radius:4px 4px 0 0; min-height:2px; margin-bottom:4px }
+  mark { background:var(--tab); color:var(--tabtext); border-radius:3px; padding:0 2px } dl { margin:0; padding:6px 24px 20px; border-radius:12px; background:var(--card) } dt { font-weight:700; margin-top:16px } dd { margin:0; white-space:pre-line } .page { font-size:14px; color:var(--muted); font-weight:400 }
+  @media (max-width:760px) { .today { grid-template-columns:minmax(0,1fr) } .pile { height:200px; order:-1; max-width:300px } main { padding-top:24px } nav a { padding:8px 10px } }
+  @media (max-width:560px) { #study { padding:19px 18px 22px } kbd { display:none } nav strong { display:none } .days { gap:3px; padding:14px 8px 8px } .days div { font-size:12px } }
   @media (prefers-reduced-motion:reduce) { .bar i { transition:none } }
-  @media print { nav,.noprint { display:none !important } body { background:#fff; color:#000 } main { max-width:none; padding:0 } dt { break-after:avoid } }
+  @media print { nav,.noprint { display:none !important } body { background:#fff; color:#000 } main { max-width:none; padding:0 } dt { break-after:avoid } dl { padding:0 } }
 </style>
-<nav aria-label="Secciones"><a href="#/">Hoy</a><a href="#/search">Buscar</a><a href="#/progress">Progreso</a></nav>
+<nav aria-label="Secciones"><strong>Study Tutor</strong><a href="#/">Hoy</a><a href="#/search">Buscar</a><a href="#/progress">Progreso</a></nav>
 <main id="out" tabindex="-1"></main>
 <script>
 const $ = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children.filter(c => c != null && c !== false)); return e; };
@@ -50,7 +60,7 @@ async function api(path, method = "GET", body) {
 }
 const button = (textContent, onclick, className = "") => $("button", { textContent, onclick, className, type: "button" });
 const show = (...nodes) => { out.replaceChildren(...nodes.filter(Boolean)); };
-const pageLink = (doc, page, name) => /\.pdf$/i.test(name) ? $("a", { href: `/api/documents/${doc}/file#page=${page}`, target: "_blank", rel: "noopener", textContent: `página ${page}` }) : document.createTextNode(`página ${page}`);
+const pageLink = (doc, page, name) => /\.(pdf|jpe?g|png|webp)$/i.test(name) ? $("a", { href: `/api/documents/${doc}/file#page=${page}`, target: "_blank", rel: "noopener", textContent: `página ${page}` }) : document.createTextNode(`página ${page}`);
 
 async function home() {
   const subjects = await api("subjects");
@@ -58,14 +68,17 @@ async function home() {
   const name = $("input", { placeholder: "Nombre de la materia", maxLength: 80, required: true, className: "grow", ariaLabel: "Nombre de la materia" });
   const add = $("form", { className: "row", onsubmit: async e => { e.preventDefault(); location.hash = `#/subject/${(await api("subjects", "POST", { name: name.value })).id}`; } }, name, $("button", { textContent: "Crear materia" }));
   if (!subjects.length) return show($("h1", { textContent: "Empieza con una materia" }), p("Agrega los PDF, Word o PowerPoint de la clase. De ahí salen la guía y las tarjetas, y nada sale de tu computadora.", "muted"), add);
-  show(
+  const pile = $("div", { className: "pile noprint", ariaHidden: "true" }, ...Array.from({ length: Math.min(6, Math.ceil((due + fresh) / 6)) }, (_, n) => $("i", { style: `--n:${n}` })));
+  show($("section", { className: "today" }, $("div", {},
     $("h1", { textContent: due + fresh ? `${many(due + fresh, "tarjeta", "tarjetas")} para hoy` : "Ya terminaste por hoy" }),
     p(due + fresh ? `${many(due, "repaso", "repasos")} y ${many(fresh, "nueva", "nuevas")}. Las materias salen mezcladas.` : "Lo siguiente aparecerá aquí cuando toque.", "muted"),
-    due + fresh ? $("div", { className: "row" }, button("Repasar", () => location.hash = "#/study", "main")) : null,
+    due + fresh ? $("div", { className: "row" }, button("Repasar", () => location.hash = "#/study", "main")) : null), pile),
     $("h2", { textContent: "Materias" }),
-    $("ul", { className: "list" }, ...subjects.map(s => $("li", {},
-      $("div", { className: "grow" }, $("a", { href: `#/subject/${s.id}` }, $("strong", { textContent: s.name })), $("div", { className: "muted", textContent: [s.exam && examText(s.exam), `${s.started} de ${s.cards} vistas`, s.remembered != null && `recuerdas cerca del ${Math.round(s.remembered * 100)}%`].filter(Boolean).join(" · ") })),
-      s.due + s.new ? button(`Repasar ${s.due + s.new}`, () => location.hash = `#/study/${s.id}`) : $("span", { className: "muted", textContent: "al día" })))),
+    $("ul", { className: "subjects" }, ...subjects.map(s => $("li", { className: s.exam && examText(s.exam) !== "examen pasado" ? "due" : "" },
+      s.exam && examText(s.exam) !== "examen pasado" ? $("span", { className: "due-text", textContent: examText(s.exam) }) : null,
+      $("a", { href: `#/subject/${s.id}` }, $("strong", { textContent: s.name })),
+      $("div", { className: "foot" }, $("span", { className: "muted", textContent: s.remembered != null ? `Recuerdas cerca del ${Math.round(s.remembered * 100)}%` : `${s.started} de ${s.cards} vistas` }), s.due + s.new ? button(`Repasar ${s.due + s.new}`, () => location.hash = `#/study/${s.id}`) : $("span", { className: "muted", textContent: s.cards ? "Al día" : "Sin tarjetas" })),
+      $("div", { className: "seen", role: "progressbar", ariaLabel: "Vistas", ariaValueNow: s.started, ariaValueMax: s.cards }, $("i", { style: `width:${s.cards ? s.started / s.cards * 100 : 0}%` }))))),
     $("h2", { textContent: "Otra materia" }), add);
 }
 function examText(day) {
@@ -90,7 +103,7 @@ function ask() {
     box.append($("div", { className: "push grades" }, grade("no", "No la sabía", "vuelve en un rato", 1), grade("almost", "A medias", "vuelve pronto", 2), grade("yes", "La sabía", "vuelve más tarde", 3)));
   } else box.append($("div", { className: "push" }, p("Respóndela en tu mente antes de mirar.", "muted"), $("button", { className: "main", type: "button", onclick: reveal }, "Ver respuesta ", $("kbd", { textContent: "espacio", style: "color:inherit;border-color:currentColor" }))));
   show($("div", { className: "bar", role: "progressbar", ariaLabel: "Avance", ariaValueNow: s.done, ariaValueMax: s.total }, $("i", { style: `width:${s.done / s.total * 100}%` })), box,
-    $("div", { className: "row", style: "margin-top:12px" }, s.graded.size ? button("Deshacer", undo, "text") : null, button("Editar", () => edit(c), "text"), button("No mostrar más", async () => { await api(`cards/${c.id}`, "PATCH", { hidden: true }); s.cards.shift(); s.total--; s.open = false; ask(); }, "text")));
+    $("div", { className: "row under" }, s.graded.size ? button("Deshacer", undo, "text") : null, button("Editar", () => edit(c), "text"), button("No mostrar más", async () => { await api(`cards/${c.id}`, "PATCH", { hidden: true }); s.cards.shift(); s.total--; s.open = false; ask(); }, "text")));
 }
 function reveal() { session.open = true; ask(); }
 async function rate(value) {
@@ -121,11 +134,11 @@ document.addEventListener("keydown", e => {
 async function subject(id) {
   const [all, guide, state] = await Promise.all([api("subjects"), api(`subjects/${id}/guide`), api("writer")]);
   const s = all.find(x => x.id === id), note = $("div", { role: "status" });
-  const picker = $("input", { type: "file", multiple: true, accept: ".pdf,.docx,.pptx,.md,.txt", hidden: true, onchange: () => send(picker.files) });
-  const drop = $("div", { className: "drop noprint", ondragover: e => { e.preventDefault(); drop.classList.add("over"); }, ondragleave: () => drop.classList.remove("over"), ondrop: e => { e.preventDefault(); drop.classList.remove("over"); send(e.dataTransfer.files); } }, p("Arrastra aquí los archivos de la clase"), button("Elegir archivos", () => picker.click()), picker, note);
+  const picker = $("input", { type: "file", multiple: true, accept: ".pdf,.docx,.pptx,.md,.txt,.jpg,.jpeg,.png,.webp,.tif", hidden: true, onchange: () => send(picker.files) });
+  const drop = $("div", { className: "drop noprint", ondragover: e => { e.preventDefault(); drop.classList.add("over"); }, ondragleave: () => drop.classList.remove("over"), ondrop: e => { e.preventDefault(); drop.classList.remove("over"); send(e.dataTransfer.files); } }, p("Arrastra aquí los archivos de la clase"), p("PDF, Word, PowerPoint, texto, y fotos o fotocopias de material impreso.", "muted"), button("Elegir archivos", () => picker.click()), picker, note);
   async function send(files) {
     const problems = []; let made = 0;
-    for (const f of files) { note.replaceChildren(p(`Leyendo ${f.name}…`, "muted")); try { made += (await api(`subjects/${id}/files/${encodeURIComponent(f.name)}`, "PUT", f)).cards; } catch (e) { problems.push(`${f.name}: ${e.message}`); } }
+    for (const f of files) { note.replaceChildren(p(`Leyendo ${f.name}… Si es una foto o un escaneo, tarda unos segundos por página.`, "muted")); try { made += (await api(`subjects/${id}/files/${encodeURIComponent(f.name)}`, "PUT", f)).cards; } catch (e) { problems.push(`${f.name}: ${e.message}`); } }
     await subject(id); out.querySelector("[role=status]").replaceChildren(p(`${many(made, "tarjeta nueva", "tarjetas nuevas")}.`), ...problems.map(x => p(x, "bad")));
   }
   const exam = $("input", { type: "date", value: s.exam || "", id: "exam", onchange: async () => { await api(`subjects/${id}/exam`, "PUT", { day: exam.value || null }); subject(id); } });
