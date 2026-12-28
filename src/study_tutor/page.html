@@ -174,8 +174,8 @@ function search() {
 
 async function progress() {
   const d = await api("progress"), day = x => new Date(`${x}T12:00`).toLocaleDateString("es", { day: "numeric" });
-  const bars = (rows, label) => { const top = Math.max(1, ...rows.map(r => r.n)); return $("div", { className: "days", role: "img", ariaLabel: `${label}: ${rows.map(r => `${day(r.day)}, ${r.n}`).join("; ")}` }, ...rows.map(r => $("div", {}, r.n || "", $("i", { style: `height:${r.n / top * 76}%` }), day(r.day)))); };
-  show($("h1", { textContent: "Progreso" }), p(d.remembered == null ? "Cuando repases tarjetas ya vistas, aquí saldrá cuánto recuerdas." : `En los últimos 30 días recordaste el ${Math.round(d.remembered * 100)}% de los repasos. El plan apunta al 90%.`, "muted"), $("h2", { textContent: "Tarjetas respondidas, últimos 14 días" }), bars(d.done, "Respondidas"), $("h2", { textContent: "Repasos que vienen, 14 días" }), bars(d.coming, "Por repasar"));
+  const bars = (rows, label, none) => { if (!rows.some(r => r.n)) return $("div", { className: "muted", style: "padding:22px;border-radius:12px;background:var(--card)", textContent: none }); const top = Math.max(1, ...rows.map(r => r.n)); return $("div", { className: "days", role: "img", ariaLabel: `${label}: ${rows.map(r => `${day(r.day)}, ${r.n}`).join("; ")}` }, ...rows.map(r => $("div", {}, r.n || "", $("i", { style: `height:${r.n / top * 76}%` }), day(r.day)))); };
+  show($("h1", { textContent: "Progreso" }), p(d.remembered == null ? "Cuando repases tarjetas ya vistas, aquí saldrá cuánto recuerdas." : `En los últimos 30 días recordaste el ${Math.round(d.remembered * 100)}% de los repasos. El plan apunta al 90%.`, "muted"), $("h2", { textContent: "Tarjetas respondidas, últimos 14 días" }), bars(d.done, "Respondidas", "Todavía no hay repasos en estas dos semanas."), $("h2", { textContent: "Repasos que vienen, 14 días" }), bars(d.coming, "Por repasar", "Nada programado. Al responder una tarjeta aparece aquí el día en que vuelve."));
 }
 
 async function route() {
