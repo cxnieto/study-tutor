@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 import threading
 import time
@@ -400,3 +402,14 @@ def test_a_page_that_is_read_badly_gives_nothing(tmp_path):
     paper([]).save(tmp_path / "blank.png")
     with pytest.raises(Unreadable, match="no tiene texto"):
         read(tmp_path / "blank.png")
+
+
+def test_the_cards_can_go_to_anki(http):
+    subject = http.post("/api/subjects", json={"name": "Física 1/2"}).json()["id"]
+    text = 'Una pila es una estructura "LIFO" donde el último elemento que entra es el primero que sale.'
+    http.put(f"/api/subjects/{subject}/files/pilas.md", content=f"# Pilas\n\n{text}\n".encode())
+    r = http.get(f"/api/subjects/{subject}/anki")
+    head, body = r.text.split("#deck:Física 1/2\n")
+    rows = list(csv.reader(io.StringIO(body), delimiter="\t"))
+    assert head == "#separator:tab\n#html:false\n" and "F%C3%ADsica%201%2F2.txt" in r.headers["content-disposition"]
+    assert rows and all(len(row) == 2 and row[1].endswith("pilas.md, p. 1") for row in rows)

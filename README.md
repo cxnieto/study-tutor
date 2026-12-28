@@ -31,6 +31,7 @@ For photocopies and photos of printed notes, install it with `pip install -e ".[
 - **Review.** You answer in your mind and say how it went. [FSRS](https://github.com/open-spaced-repetition/py-fsrs) decides when each card comes back, aiming at remembering 90%.
 - **Exams.** With a date, the new cards are spread so that you see all of them two days before.
 - **Guide.** The cards of a subject in order, ready to print or save as PDF.
+- **Anki.** One button saves the cards of a subject as a text file for [Anki](https://apps.ankiweb.net), to review on the phone. In Anki: File, Import. Your progress is not copied.
 - **Search** in all the files, with or without accents.
 
 Your data is in one folder, which the program prints when it starts. To make a backup, copy it.

@@ -6,10 +6,10 @@ import tempfile
 import threading
 from collections.abc import Callable
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
 from .cards import by_model
@@ -172,6 +172,12 @@ def create_app(store: Store, ask: Callable[[list[dict]], str] | None = None) -> 
     @app.get("/api/subjects/{subject}/guide")
     def guide(subject: int) -> dict:
         return store.guide(subject)
+
+    @app.get("/api/subjects/{subject}/anki")
+    def anki(subject: int) -> Response:
+        name, text = store.anki(subject)
+        where = f"attachment; filename*=UTF-8''{quote(name, safe='')}.txt"
+        return Response(text, media_type="text/plain; charset=utf-8", headers={"content-disposition": where})
 
     @app.get("/api/progress")
     def progress() -> dict:

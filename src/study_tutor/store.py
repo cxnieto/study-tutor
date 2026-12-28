@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import math
 import shutil
@@ -302,6 +304,17 @@ class Store:
             )
         hidden = self._run("SELECT id, question FROM cards WHERE subject = ? AND hidden ORDER BY id", subject)
         return s | {"documents": docs, "hidden": hidden}
+
+    def anki(self, subject: int) -> tuple[str, str]:
+        """The cards of a subject as a text file that Anki imports. Your progress stays here."""
+        s, out = self.guide(subject), io.StringIO()
+        name = " ".join(s["name"].split())
+        out.write(f"#separator:tab\n#html:false\n#deck:{name}\n")
+        rows = csv.writer(out, delimiter="\t", lineterminator="\n")
+        for d in s["documents"]:
+            for c in d["cards"]:
+                rows.writerow([c["question"], f"{c['answer']}\n\n{d['name']}, p. {c['page']}"])
+        return name, out.getvalue()
 
     def progress(self, days: int = 30) -> dict:
         since = (self.now() - timedelta(days=days)).isoformat()

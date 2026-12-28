@@ -149,7 +149,7 @@ async function subject(id) {
   };
   show(
     $("h1", { textContent: s.name }), p(`${many(s.cards, "tarjeta", "tarjetas")}, ${s.started} vistas${s.exam ? ` · ${examText(s.exam)}` : ""}`, "muted"),
-    $("div", { className: "row noprint" }, s.due + s.new ? button(`Repasar ${s.due + s.new}`, () => location.hash = `#/study/${id}`, "main") : null, s.cards ? button("Imprimir guía", () => print()) : null, $("label", { htmlFor: "exam", textContent: "Examen" }), exam),
+    $("div", { className: "row noprint" }, s.due + s.new ? button(`Repasar ${s.due + s.new}`, () => location.hash = `#/study/${id}`, "main") : null, s.cards ? button("Imprimir guía", () => print()) : null, s.cards ? button("Llevar a Anki", () => location.href = `/api/subjects/${id}/anki`) : null, $("label", { htmlFor: "exam", textContent: "Examen" }), exam),
     $("h2", { textContent: "Archivos", className: "noprint" }), drop,
     s.documents.length ? $("ul", { className: "list noprint", style: "border:0" }, ...s.documents.map(d => $("li", {}, $("span", { className: "grow" }, d.name, $("span", { className: "muted", textContent: ` · ${many(d.pages, "página", "páginas")}` })), writer(d), sure("Quitar", "Se borran sus tarjetas. Quitar", async () => { await api(`documents/${d.id}`, "DELETE"); subject(id); })))) : null,
     s.cards ? $("h2", { textContent: "Guía" }) : null,
