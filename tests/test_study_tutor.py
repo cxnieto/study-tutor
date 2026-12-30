@@ -126,7 +126,7 @@ def test_cards_of_the_model_need_a_real_quote():
         ("¿Otra?", "Fue creada por Dijkstra en Holanda.", text),
         good,
     )
-    cards, counts = by_model([page(text)], lambda prompt: f"Claro:\n```json\n{answers}\n```")
+    cards, counts = by_model([page(text)], lambda prompt: f"<think>{{quizás}}</think>Claro:\n```json\n{answers}\n```")
     assert [c.question for c in cards] == [good[0]] and cards[0].source == "model"
     assert counts == {
         "proposed": 4,

@@ -164,6 +164,7 @@ def by_model(
         if len(page.text) < 80:
             continue
         reply = ask(PROMPT.format(language="Spanish" if es else "English", most=most, text=page.text[:6000]))
+        reply = re.sub(r"^.*</think>", "", reply, flags=re.DOTALL)
         try:
             found = json.loads(reply[reply.index("{") : reply.rindex("}") + 1])["cards"]
             found = [{k: str(c[k]).strip() for k in ("question", "answer", "quote")} for c in found[:most]]
